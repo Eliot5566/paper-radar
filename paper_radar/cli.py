@@ -422,6 +422,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("rebuild", help="regenerate the site from data/ without calling Jev")
     p.add_argument("-c", "--config", default="radar.toml")
+    p.add_argument("--base-dir", help="resolve site_dir/data_dir against this directory instead of the config's own")
     p.set_defaults(func=cmd_rebuild)
 
     p = sub.add_parser("mcp", help="serve Paper Radar's tools to Codex, Claude Code or any MCP client over stdio")
