@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `paper-radar post --text "..." [--pin]` and the manual *Bluesky announcement* workflow post a free-text announcement from the radar's Bluesky account and can pin it to the profile.
+
 ## 0.4.0 (unreleased)
 
 - **Weekly social post.** `paper-radar post --weekly` posts a radar's best picks of the week, linking to `weekly.html`, once per ISO week per network. The workflow sends it on Fridays (UTC) for every radar in `POST_RADARS`.
