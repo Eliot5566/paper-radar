@@ -83,6 +83,8 @@ Seven radars run here every weekday. Take the RSS link for your field — nothin
 | [Clinical AI](https://eliot5566.github.io/paper-radar/public/clinical/) | PubMed — models evaluated on patients |
 | [Signal](https://eliot5566.github.io/paper-radar/public/signal/) | tech news, Reddit and Bluesky — with the retellings removed |
 
+Daily too much? Every radar also has a **weekly picks** page, the ten best of the week, at `…/<radar>/weekly.html`, with its own feed at `weekly.xml`. For example: [Agents this week](https://eliot5566.github.io/paper-radar/public/agents/weekly.html) · [RSS](https://eliot5566.github.io/paper-radar/public/agents/weekly.xml).
+
 Each is an ordinary config file in [`radars/`](radars). Fork the repo and yours will be narrower, and much more useful.
 
 ## What you get every morning
