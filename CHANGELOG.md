@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Weekly picks.** Every radar now also publishes one page per ISO week (`week-2026-W52.html`) with the week's best shortlisted papers, must-reads first, then by match, each paper once. `weekly.html` is the latest week and `weekly.xml` is an RSS feed of the last four weeks' picks, for readers who want one email or post a week rather than five. `output.weekly_top` sets how many (default 10). Every page's nav, the archive and the feed directory link to it.
 - **Shareable pages.** Every card now has a permalink (`#p-<paper id>`) and Share links for Bluesky, X and LinkedIn that point at it. They are plain intent links, so nothing is posted until the reader sends it. Must-read cards on a radar with `site_url` also offer authors a README badge ("Paper Radar · must-read · <radar>") that links back to the card.
 - Day pages and the feed directory carry a description plus Open Graph and Twitter card tags, so a link pasted into Bluesky, X, LinkedIn or a chat app shows a card with the day's count and top pick instead of a bare URL.
 - Fix: `paper-radar rebuild` crashed with `AttributeError: base_dir`; it now accepts `--base-dir` like `run`.

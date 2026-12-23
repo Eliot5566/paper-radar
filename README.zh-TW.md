@@ -58,6 +58,8 @@ Paper Radar 的做法：每一篇新論文都依照你用白話寫的興趣逐�
 這裡每個工作日都會自動更新一份公開雷達，不需要金鑰就能看到真實輸出：
 **https://eliot5566.github.io/paper-radar/public/** （[RSS](https://eliot5566.github.io/paper-radar/public/feed.xml)）
 
+覺得每天太多？每個雷達也有**每週精選**頁，整理當週最好的十篇：`…/<雷達>/weekly.html`，RSS 在 `weekly.xml`。例如 [Agents 本週精選](https://eliot5566.github.io/paper-radar/public/agents/weekly.html)。
+
 它用的是刻意放寬的通用 AI 設定（`radar.public.toml`）。你自己的會窄得多，也有用得多。
 
 ## 每天早上你會得到
