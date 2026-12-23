@@ -2,6 +2,7 @@
 
 ## 0.4.0 (unreleased)
 
+- **Weekly social post.** `paper-radar post --weekly` posts a radar's best picks of the week, linking to `weekly.html`, once per ISO week per network. The workflow sends it on Fridays (UTC) for every radar in `POST_RADARS`.
 - **Research skills.** Two more agent skills next to `paper-radar-today`: `related-work` (prior art and baselines for an idea or draft, grouped the way reviewers ask, BibTeX from returned fields only) and `reading-list` (rank a pile of links, pick what a reading group should present). The Claude Code plugin installs all three, and `npx skills add Eliot5566/paper-radar` works for any agent that reads skills.
 - MCP: new `radar_week` tool, this week's best papers from a public radar (reads `weekly.xml`).
 - **Weekly picks.** Every radar now also publishes one page per ISO week (`week-2026-W52.html`) with the week's best shortlisted papers, must-reads first, then by match, each paper once. `weekly.html` is the latest week and `weekly.xml` is an RSS feed of the last four weeks' picks, for readers who want one email or post a week rather than five. `output.weekly_top` sets how many (default 10). Every page's nav, the archive and the feed directory link to it.
