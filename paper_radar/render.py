@@ -350,6 +350,7 @@ def render_day(
     stats: dict[str, Any],
     *,
     mock: bool = False,
+    notice: str = "",
 ) -> str:
     labels = {i.id: i.display for i in config.interests}
     ex_labels = {e.id: e.display for e in config.exclusions}
@@ -372,6 +373,8 @@ def render_day(
     meta_bits.append(engine)
 
     banner = ""
+    if notice:
+        banner += f'<div class="banner warn"><b>This radar may be stuck.</b> {_e(notice)}</div>'
     if mock:
         banner = (
             '<div class="banner"><b>Offline demo.</b> These papers are fictional samples and the scores come from '
