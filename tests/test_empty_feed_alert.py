@@ -81,7 +81,8 @@ def test_cli_warns_in_actions_and_strict_exits_3(tmp_path, monkeypatch, capsys):
     # Point every source at the empty file and alert on the first empty day.
     text = re.sub(r"(?ms)^\[\[sources\]\].*?(?=^\[(?!\[sources))", "", text)
     text += f'\n[[sources]]\ntype = "arxiv"\nfile = "{empty.as_posix()}"\n'
-    text = text.replace("[output]", "[output]\nempty_alert_runs = 1", 1)
+    text = re.sub(r"(?m)^empty_alert_runs = \d+", "empty_alert_runs = 1", text)
+    assert "empty_alert_runs = 1" in text
     (tmp_path / "radar.toml").write_text(text, encoding="utf-8")
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     args = ["run", "-c", str(tmp_path / "radar.toml"), "--backend", "mock", "--no-notify", "--date", "2026-09-21"]
