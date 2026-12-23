@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Shareable pages.** Every card now has a permalink (`#p-<paper id>`) and Share links for Bluesky, X and LinkedIn that point at it. They are plain intent links, so nothing is posted until the reader sends it. Must-read cards on a radar with `site_url` also offer authors a README badge ("Paper Radar · must-read · <radar>") that links back to the card.
+- Day pages and the feed directory carry a description plus Open Graph and Twitter card tags, so a link pasted into Bluesky, X, LinkedIn or a chat app shows a card with the day's count and top pick instead of a bare URL.
+- Fix: `paper-radar rebuild` crashed with `AttributeError: base_dir`; it now accepts `--base-dir` like `run`.
+
 ## Unreleased (0.3.0)
 
 - **Renamed** from `JEV-Paper-Radar` to `paper-radar`. GitHub forwards the old repository URL, but GitHub Pages does not: the public pages and RSS feeds moved from `eliot5566.github.io/JEV-Paper-Radar/…` to `eliot5566.github.io/paper-radar/…`. Re-subscribe with the new feed URL. Every link, workflow check and test in the repository now uses the new name.
