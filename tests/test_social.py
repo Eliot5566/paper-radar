@@ -108,3 +108,27 @@ def test_a_refused_bluesky_login_says_what_to_check():
 
     with pytest.raises(RuntimeError, match="app password"):
         social.post_bluesky("hi", "", {"BLUESKY_HANDLE": "x.bsky.social", "BLUESKY_APP_PASSWORD": "p"}, refuse)
+
+
+def test_weekly_post_links_the_weekly_page_and_posts_once_per_week(radar):
+    poster = Poster()
+    # The daily post for the same day does not block the weekly one, nor the reverse.
+    assert social.post_day(radar, env=ENV, poster=Poster(), log=lambda _: None) == ["bluesky", "mastodon"]
+    sent = social.post_day(radar, env=ENV, poster=poster, log=lambda _: None, weekly=True)
+    assert sent == ["bluesky", "mastodon"]
+    text = poster.calls[1][1]["record"]["text"]
+    weekly = radar.output.site_url + "weekly.html"
+    assert text.startswith(f"{radar.title} · best of week 51\n") and text.endswith(weekly)
+    assert len(text) <= social.LIMITS["bluesky"] and text.count("\n• ") >= 1
+    assert poster.calls[1][1]["record"]["facets"][0]["features"][0]["uri"] == weekly
+    log = [json.loads(line) for line in (radar.data_path / "posts.jsonl").read_text().splitlines()]
+    assert {r["day"] for r in log} == {"2026-12-15", "week-2026-W51"}
+    again = Poster()
+    assert social.post_day(radar, env=ENV, poster=again, log=lambda _: None, weekly=True) == []
+    assert again.calls == []
+
+
+def test_weekly_post_cli_dry_run(radar, capsys):
+    config = radar.base_dir / "radar.demo.toml"
+    assert main(["post", "-c", str(config), "--weekly", "--dry-run"]) == 0
+    assert "best of week 51" in capsys.readouterr().out

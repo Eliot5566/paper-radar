@@ -335,7 +335,7 @@ def cmd_post(args: argparse.Namespace) -> int:
     from .social import post_day
 
     config = _load(args.config, args.base_dir)
-    post_day(config, args.date, dry_run=args.dry_run)
+    post_day(config, args.date, dry_run=args.dry_run, weekly=args.weekly)
     return 0
 
 
@@ -433,6 +433,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--date", help="YYYY-MM-DD (default: the latest run)")
     p.add_argument("--base-dir", help="resolve data_dir against this directory instead of the config's own")
     p.add_argument("--dry-run", action="store_true", help="print the posts instead of sending them")
+    p.add_argument("--weekly", action="store_true", help="post the week's best picks (links to weekly.html) instead of the day's")
     p.set_defaults(func=cmd_post)
     return parser
 
