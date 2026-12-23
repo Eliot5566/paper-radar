@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Empty-feed warning** (issue #2). A feed that moved or changed format used to look exactly like a quiet day: `fetched: 0`, exit 0, forever. Now, when `output.empty_alert_runs` run days in a row (default 3, enough to ride out arXiv holidays; `0` turns it off) fetched nothing and no source reported an error, the run logs a warning, records it as `alert` in `data/runs.jsonl`, shows "This radar may be stuck" on the front page and, on GitHub Actions, adds a warning annotation to the run summary. `paper-radar run --strict` also exits 3. Quiet days below the limit are unchanged.
+
 ## Unreleased (0.3.0)
 
 - **Renamed** from `JEV-Paper-Radar` to `paper-radar`. GitHub forwards the old repository URL, but GitHub Pages does not: the public pages and RSS feeds moved from `eliot5566.github.io/JEV-Paper-Radar/…` to `eliot5566.github.io/paper-radar/…`. Re-subscribe with the new feed URL. Every link, workflow check and test in the repository now uses the new name.
