@@ -121,6 +121,50 @@ def post_bluesky(text: str, url: str, env: dict[str, str], poster: Callable[...,
     return str(created.get("uri", ""))
 
 
+def announce_bluesky(
+    text: str,
+    env: dict[str, str],
+    *,
+    pin: bool = False,
+    poster: Callable[..., Any] = post_json,
+    getter: Callable[..., str] | None = None,
+) -> str:
+    """Post one free-text announcement and optionally pin it to the profile. Returns its at:// uri."""
+    import re
+
+    from .http import http_get
+
+    getter = getter or http_get
+    service = (env.get("BLUESKY_SERVICE") or "https://bsky.social").strip().rstrip("/")
+    handle = env["BLUESKY_HANDLE"].strip().removeprefix("@")
+    session = poster(f"{service}/xrpc/com.atproto.server.createSession",
+                     {"identifier": handle, "password": env["BLUESKY_APP_PASSWORD"].strip()})
+    auth = {"Authorization": f"Bearer {session['accessJwt']}"}
+    record: dict[str, Any] = {"$type": "app.bsky.feed.post", "text": text,
+                              "createdAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+                              "langs": ["en"]}
+    facets = [f for url in re.findall(r"https://\S+", text) for f in _link_facets(text, url)]
+    if facets:
+        record["facets"] = facets
+    created = poster(f"{service}/xrpc/com.atproto.repo.createRecord",
+                     {"repo": session["did"], "collection": "app.bsky.feed.post", "record": record}, headers=auth)
+    if pin:
+        query = f"repo={session['did']}&collection=app.bsky.actor.profile&rkey=self"
+        try:
+            current = json.loads(getter(f"{service}/xrpc/com.atproto.repo.getRecord?{query}", headers=auth))
+            profile = dict(current.get("value") or {})
+        except urllib.error.HTTPError as error:
+            if error.code not in (400, 404):  # no profile record yet
+                raise
+            profile = {}
+        profile["$type"] = "app.bsky.actor.profile"
+        profile["pinnedPost"] = {"uri": created["uri"], "cid": created["cid"]}
+        poster(f"{service}/xrpc/com.atproto.repo.putRecord",
+               {"repo": session["did"], "collection": "app.bsky.actor.profile", "rkey": "self", "record": profile},
+               headers=auth)
+    return str(created.get("uri", ""))
+
+
 def post_mastodon(text: str, env: dict[str, str], poster: Callable[..., Any] = post_json) -> str:
     instance = env["MASTODON_URL"].strip().rstrip("/")
     created = poster(f"{instance}/api/v1/statuses", {"status": text, "visibility": "public", "language": "en"},

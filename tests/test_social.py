@@ -132,3 +132,35 @@ def test_weekly_post_cli_dry_run(radar, capsys):
     config = radar.base_dir / "radar.demo.toml"
     assert main(["post", "-c", str(config), "--weekly", "--dry-run"]) == 0
     assert "best of week 51" in capsys.readouterr().out
+
+
+def test_announce_posts_text_with_link_facets_and_pins_it():
+    calls = []
+
+    def poster(url, payload, headers=None, **_):
+        calls.append((url, payload))
+        if url.endswith("createSession"):
+            return {"did": "did:plc:abc", "accessJwt": "jwt"}
+        if url.endswith("createRecord"):
+            return {"uri": "at://did:plc:abc/app.bsky.feed.post/9", "cid": "bafy"}
+        return {}
+
+    def getter(url, headers=None, **_):
+        assert "rkey=self" in url and headers["Authorization"] == "Bearer jwt"
+        return json.dumps({"value": {"$type": "app.bsky.actor.profile", "displayName": "Paper Radar"}})
+
+    text = "Hello. Ask your agent: npx skills add x\nhttps://github.com/Eliot5566/paper-radar"
+    uri = social.announce_bluesky(text, ENV, pin=True, poster=poster, getter=getter)
+    assert uri.endswith("/9")
+    record = calls[1][1]["record"]
+    assert record["text"] == text and record["facets"][0]["features"][0]["uri"] == "https://github.com/Eliot5566/paper-radar"
+    put = calls[2]
+    assert put[0].endswith("com.atproto.repo.putRecord") and put[1]["rkey"] == "self"
+    assert put[1]["record"]["displayName"] == "Paper Radar"  # the rest of the profile is kept
+    assert put[1]["record"]["pinnedPost"] == {"uri": "at://did:plc:abc/app.bsky.feed.post/9", "cid": "bafy"}
+
+
+def test_announce_cli_checks_length_and_dry_runs(capsys):
+    assert main(["post", "--text", "x" * 301]) == 2
+    assert main(["post", "--text", "hello", "--pin", "--dry-run"]) == 0
+    assert "pinned" in capsys.readouterr().out
