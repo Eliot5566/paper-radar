@@ -72,7 +72,7 @@ def _load(path: str, base_dir: str | None = None, *, data_dir: str | None = None
 
 def _apply_env_defaults(config) -> None:
     """In GitHub Actions, a fork points its 👍/👎 links at its own repo with no config."""
-    if not config.output.feedback_repo:
+    if config.output.feedback_repo is None:
         config.output.feedback_repo = os.environ.get("GITHUB_REPOSITORY", "")
 
 
@@ -323,6 +323,8 @@ def cmd_harvest(args: argparse.Namespace) -> int:
     token = os.environ.get("GITHUB_TOKEN", "")
     result = harvest(repo, Store(config.data_path), token=token, close=not args.no_close and bool(token))
     print(f"Recorded {result.recorded} label(s) from issues, closed {result.closed}")
+    if result.strangers:
+        print(f"Left {result.strangers} vote(s) alone: opened by someone without write access to {repo}")
     if result.recorded and not token:
         print("note: set GITHUB_TOKEN to let the run close the issues it has already read")
     return 0

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Only your own votes set your thresholds.** `harvest` recorded any `radar-label:` issue, and anyone can open one on a public repo. It now counts issues from the repo's owner, members and collaborators; others are left open.
+- Fix: `feedback_repo = ""` now means no voting. In GitHub Actions the empty value was replaced by the running repo, so the public radars showed vote links that fed the maintainer's personal labels.
+- **The GitHub Action downloads about 1 MB instead of 26 MB**: `data/` is left out of source archives.
+- A missing key now names the one you did set and the two config lines to change.
+- `action.yml` passes its inputs as environment variables instead of pasting them into the script.
 - **A new fork starts with an empty history.** This repo's personal radar kept its audit trail in `data/`, the folder a fork reads by default. A fork therefore skipped every paper this repo had judged in the last 14 days, so its first run judged almost nothing, and it published this repo's archive as its own. The history now lives in `data/mine/` (`run` and `harvest` take `--data-dir`). If you have a fork, your own files in `data/` stay where they are; syncing may ask you once to resolve `data/runs.jsonl` and `data/usage.jsonl`: keep yours.
 - **The daily run copes with late schedules.** GitHub has been starting scheduled workflows 6 to 19 hours late. The workflow now asks three times a day, and `paper-radar due` turns every ask after the first good run into a no-op. A run that lands after midnight counts for the day before.
 - **Dead sources are reported.** When a source fails on `output.source_alert_runs` run days in a row (default 3; `0` turns it off), the run logs it, adds a GitHub Actions warning and says so in the Slack, Discord, Telegram and email digests.

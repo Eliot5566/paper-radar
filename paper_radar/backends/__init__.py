@@ -75,6 +75,13 @@ def make_backend(settings: JevSettings, env: dict[str, str] | None = None) -> Ba
                 "Set it as a repository secret (Settings -> Secrets and variables -> Actions) or export it locally. "
                 "No TypeSafe access yet? Use backend = \"openrouter\" (no waitlist) or run `paper-radar demo`."
             )
+        found = [name for name, variable in KEY_ENV.items() if env.get(variable, "").strip()]
+        if found:
+            # The commonest first-run slip: a key for one provider, a config for another.
+            hint = (
+                f"{KEY_ENV[found[0]]} is set, though: to use it, put backend = \"{found[0]}\" and "
+                f"model = \"{DEFAULT_MODELS[found[0]]}\" under [jev] in your config."
+            )
         raise JevError(f"{key_name} is not set. {hint}", fatal=True)
 
     limiter = RateLimiter(settings.requests_per_minute)

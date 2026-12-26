@@ -260,6 +260,7 @@ rumour = "A claim attributed to unnamed sources, or a leak"
 opinion = "An argument, prediction, or personal take"
 
 [output]
+feedback_repo = ""         # no voting on a public page; votes belong to your own radar
 site_dir = "site/public/signal"
 data_dir = "data/public/signal"
 site_url = "https://eliot5566.github.io/paper-radar/public/signal/"
