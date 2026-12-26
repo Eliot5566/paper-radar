@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **A new fork starts with an empty history.** This repo's personal radar kept its audit trail in `data/`, the folder a fork reads by default. A fork therefore skipped every paper this repo had judged in the last 14 days, so its first run judged almost nothing, and it published this repo's archive as its own. The history now lives in `data/mine/` (`run` and `harvest` take `--data-dir`). If you have a fork, your own files in `data/` stay where they are; syncing may ask you once to resolve `data/runs.jsonl` and `data/usage.jsonl`: keep yours.
+- **The daily run copes with late schedules.** GitHub has been starting scheduled workflows 6 to 19 hours late. The workflow now asks three times a day, and `paper-radar due` turns every ask after the first good run into a no-op. A run that lands after midnight counts for the day before.
+- **Dead sources are reported.** When a source fails on `output.source_alert_runs` run days in a row (default 3; `0` turns it off), the run logs it, adds a GitHub Actions warning and says so in the Slack, Discord, Telegram and email digests.
+- **An interrupted run keeps what it paid for.** When an account runs out of credit part-way, the papers already judged are stored and the next run judges only the rest. The workflow commits `data/` even when a step fails, so decisions are not lost and a social post is not sent twice.
+- Fix: a reply cut off half-way (`IncompleteRead`) ended the whole run instead of being retried.
+- Fix: `radar.yml` did not pass `GEMINI_API_KEY` to your own radar, so `backend = "gemini"` could not work in a fork. It now also passes the optional `NCBI_API_KEY` and Reddit credentials.
+- Signal radar: the four Reddit bundles are removed. Reddit shut its RSS feeds down on 2026-11-13 and they had answered 404 since.
+- Internal: `jev.py` is split into `paper_radar/backends/`, one file per provider on one shared HTTP client with one set of retry rules. `paper_radar.jev` still re-exports the public names. For Claude, the repair turn now has its own retry budget. See [docs/architecture.md](docs/architecture.md).
+- `runs.jsonl` keeps billing totals only; the per-request entries are in `usage.jsonl`, where they already were. Old files read as before. A line that does not parse is now reported with its file and line number.
 - `paper-radar post --text "..." [--pin]` and the manual *Bluesky announcement* workflow post a free-text announcement from the radar's Bluesky account and can pin it to the profile.
 
 ## 0.4.0 (unreleased)

@@ -78,7 +78,7 @@ Seven radars run here every weekday. Take the RSS link for your field — nothin
 | [Robot learning](https://eliot5566.github.io/paper-radar/public/robotics/) | cs.RO |
 | [Neuroscience](https://eliot5566.github.io/paper-radar/public/neuro/) | bioRxiv neuroscience + q-bio.NC |
 | [Clinical AI](https://eliot5566.github.io/paper-radar/public/clinical/) | PubMed — models evaluated on patients |
-| [Signal](https://eliot5566.github.io/paper-radar/public/signal/) | tech news, Reddit and Bluesky — with the retellings removed |
+| [Signal](https://eliot5566.github.io/paper-radar/public/signal/) | tech news and Bluesky — with the retellings removed |
 
 Daily too much? Every radar also has a **weekly picks** page, the ten best of the week, at `…/<radar>/weekly.html`, with its own feed at `weekly.xml`. For example: [Agents this week](https://eliot5566.github.io/paper-radar/public/agents/weekly.html) · [RSS](https://eliot5566.github.io/paper-radar/public/agents/weekly.xml).
 
@@ -335,7 +335,7 @@ paper-radar calibrate --precision 0.9 --recall 0.9
 | `pubmed` | NCBI E-utilities, any PubMed query | errata and comments skipped; set `NCBI_API_KEY` to go from 3 to 10 req/s |
 | `huggingface` | Hugging Face Daily Papers | upvoted papers from any arXiv category; same ids as `arxiv`, so overlaps merge and the card shows the upvotes; `min_upvotes` floor |
 | `rss` | any RSS or Atom feed | journals, lab blogs, `hnrss.org`, newsletters, GitHub `releases.atom` |
-| `reddit` | subreddit listings via OAuth | needs Reddit-approved `REDDIT_CLIENT_ID` + `REDDIT_CLIENT_SECRET` (self-serve app creation closed 2025-11, anonymous JSON closed 2026-05); without them use the `rss` source on `/r/<sub>/top/.rss?t=day` |
+| `reddit` | subreddit listings via OAuth | needs Reddit-approved `REDDIT_CLIENT_ID` + `REDDIT_CLIENT_SECRET` (self-serve app creation closed 2025-11, anonymous JSON closed 2026-05, RSS closed 2026-11), so there is no way in without them |
 | `bluesky` | public AppView author feeds | no key, no account; named accounts only — keyword search needs a login |
 
 ```toml
