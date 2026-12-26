@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 (unreleased)
+
+Reliable daily runs, a clean start for new forks, and votes only you can cast.
 
 - **Only your own votes set your thresholds.** `harvest` recorded any `radar-label:` issue, and anyone can open one on a public repo. It now counts issues from the repo's owner, members and collaborators; others are left open.
 - Fix: `feedback_repo = ""` now means no voting. In GitHub Actions the empty value was replaced by the running repo, so the public radars showed vote links that fed the maintainer's personal labels.
@@ -19,7 +21,7 @@
 - `runs.jsonl` keeps billing totals only; the per-request entries are in `usage.jsonl`, where they already were. Old files read as before. A line that does not parse is now reported with its file and line number.
 - `paper-radar post --text "..." [--pin]` and the manual *Bluesky announcement* workflow post a free-text announcement from the radar's Bluesky account and can pin it to the profile.
 
-## 0.4.0 (unreleased)
+## 0.4.0 (2026-12-23)
 
 - **Weekly social post.** `paper-radar post --weekly` posts a radar's best picks of the week, linking to `weekly.html`, once per ISO week per network. The workflow sends it on Fridays (UTC) for every radar in `POST_RADARS`.
 - **Research skills.** Two more agent skills next to `paper-radar-today`: `related-work` (prior art and baselines for an idea or draft, grouped the way reviewers ask, BibTeX from returned fields only) and `reading-list` (rank a pile of links, pick what a reading group should present). The Claude Code plugin installs all three, and `npx skills add Eliot5566/paper-radar` works for any agent that reads skills.
