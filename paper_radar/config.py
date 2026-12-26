@@ -142,7 +142,9 @@ class Output:
     site_url: str = ""
     near_misses: int = 15
     dedupe_days: int = 14
-    feedback_repo: str = ""  # "owner/name": adds 👍/👎 links that open a pre-filled issue
+    # "owner/name" adds 👍/👎 links that open a pre-filled issue. Unset means the repo the
+    # run belongs to, in GitHub Actions; "" means no voting on this page, anywhere.
+    feedback_repo: str | None = None
     tagline: str = ""        # replaces the one-line subtitle under the date
     # Warn when this many runs in a row, on different days, fetched nothing at all and
     # no source reported an error: a feed that changed shape looks exactly like a quiet
